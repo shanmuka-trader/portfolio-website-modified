@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanmuka Priya Rangu — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --parchment: #EDE5D0;
+    --gold: #B8965A;
+    --gold-light: #D4AF6E;
+    --gold-dark: #8A6D3F;
+    --deep-green: #1A2E1A;
+    --forest: #2D4A2D;
+    --sage: #5A7A5A;
+    --ink: #1C1C1C;
+    --warm-grey: #8A8070;
+    --border: rgba(184,150,90,0.3);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--deep-green);
+    color: var(--cream);
+    font-family: 'EB Garamond', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Custom cursor */
+  body { cursor: none; }
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 30px; height: 30px;
+    border: 1px solid rgba(184,150,90,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.25s ease, width 0.25s ease, height 0.25s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring.hover {
+    width: 50px; height: 50px;
+    border-color: var(--gold);
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(26,46,26,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--cream);
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+    padding-bottom: 4px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+
+  /* Animated background lines */
+  .bg-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .bg-line {
+    position: absolute;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(184,150,90,0.15), transparent);
+    animation: lineFloat 8s ease-in-out infinite;
+  }
+  .bg-line:nth-child(1) { left: 15%; height: 60%; top: 20%; animation-delay: 0s; }
+  .bg-line:nth-child(2) { left: 30%; height: 40%; top: 30%; animation-delay: 1.5s; }
+  .bg-line:nth-child(3) { left: 50%; height: 70%; top: 15%; animation-delay: 0.8s; }
+  .bg-line:nth-child(4) { left: 70%; height: 50%; top: 25%; animation-delay: 2.2s; }
+  .bg-line:nth-child(5) { left: 85%; height: 45%; top: 28%; animation-delay: 1s; }
+
+  @keyframes lineFloat {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.1); }
+  }
+
+  /* Radial glow */
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(184,150,90,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  .hero-ornament {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.6s forwards;
+    position: relative;
+  }
+  .hero-name span { color: var(--gold); font-style: italic; }
+
+  .hero-divider {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    animation: expandWidth 1.5s ease 1.2s forwards;
+  }
+  @keyframes expandWidth { to { width: 240px; } }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.5s forwards;
+  }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.8s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 2s forwards;
+  }
+  .btn-gold {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    border: 1px solid var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s;
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+  .btn-gold:hover { color: var(--deep-green); }
+  .btn-gold:hover::before { transform: scaleX(1); }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 2.5s forwards;
+  }
+  .scroll-indicator span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ─── SECTIONS GENERAL ─── */
+  section { padding: 6rem 4rem; position: relative; }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--forest);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-image-frame {
+    position: relative;
+    aspect-ratio: 3/4;
+    max-width: 380px;
+  }
+  .about-image-frame::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border: 1px solid rgba(184,150,90,0.3);
+    pointer-events: none;
+    transition: transform 0.4s ease;
+  }
+  .about-image-frame:hover::before { transform: translate(6px, 6px); }
+  .about-image-frame::after {
+    content: '';
+    position: absolute;
+    inset: -24px;
+    border: 1px solid rgba(184,150,90,0.1);
+    pointer-events: none;
+  }
+
+  .about-avatar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--deep-green) 0%, #0D1A0D 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-avatar::before {
+    content: 'SPR';
+    font-family: 'Cinzel', serif;
+    font-size: 5rem;
+    color: rgba(184,150,90,0.15);
+    letter-spacing: 0.1em;
+  }
+  .about-avatar-gold-ring {
+    position: absolute;
+    width: 200px; height: 200px;
+    border: 1px solid rgba(184,150,90,0.2);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+  }
+  .about-avatar-gold-ring::before {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+  }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+
+  .about-content p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.8);
+    margin-bottom: 1.5rem;
+  }
+  .about-content p strong { color: var(--gold-light); font-weight: 500; }
+
+  .about-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .fact-item {
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+  }
+  .fact-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .fact-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+  }
+
+  /* ─── EDUCATION ─── */
+  #education {
+    background: var(--deep-green);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(184,150,90,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-dot {
+    position: absolute;
+    left: -3rem;
+    top: 0.3rem;
+    width: 10px; height: 10px;
+    border: 1px solid var(--gold);
+    background: var(--deep-green);
+    transform: translateX(-4px) rotate(45deg);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .timeline-item:hover .timeline-dot {
+    background: var(--gold);
+    transform: translateX(-4px) rotate(225deg);
+  }
+
+  .timeline-period {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .timeline-sub {
+    font-size: 0.9rem;
+    color: var(--warm-grey);
+    font-style: italic;
+  }
+
+  /* ─── SKILLS ─── */
+  #skills {
+    background: var(--forest);
+    text-align: center;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .skill-card {
+    border: 1px solid rgba(184,150,90,0.2);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: border-color 0.4s, transform 0.3s;
+    background: rgba(26,46,26,0.3);
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(184,150,90,0.06), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .skill-card:hover {
+    border-color: rgba(184,150,90,0.6);
+    transform: translateY(-4px);
+  }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-card:hover::after { transform: scaleX(1); }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .skill-card:hover .skill-icon { transform: scale(1.15) rotate(-5deg); }
+
+  .skill-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+
+  /* ─── VENTURES / ACHIEVEMENTS ─── */
+  #ventures {
+    background: var(--deep-green);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .venture-card {
+    border: 1px solid rgba(184,150,90,0.2);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.3s;
+    background: rgba(45,74,45,0.2);
+  }
+  .venture-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+  .venture-card:hover { border-color: rgba(184,150,90,0.5); transform: translateY(-3px); }
+  .venture-card:hover::before { height: 100%; }
+
+  .venture-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(184,150,90,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .venture-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+  .venture-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.7);
+  }
+  .venture-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(184,150,90,0.3);
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--forest);
+    text-align: center;
+    padding: 8rem 4rem;
+  }
+
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-style: italic;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 3rem;
+    letter-spacing: 0.03em;
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+
+  .social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--cream);
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(184,150,90,0.2);
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s, border-color 0.4s;
+    min-width: 130px;
+  }
+  .social-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(184,150,90,0.08);
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+  }
+  .social-link:hover { color: var(--gold-light); border-color: var(--gold); }
+  .social-link:hover::before { transform: translateY(0); }
+
+  .social-icon {
+    font-size: 1.8rem;
+    transition: transform 0.3s ease;
+  }
+  .social-link:hover .social-icon { transform: translateY(-4px) scale(1.1); }
+
+  .social-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--deep-green);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(184,150,90,0.15);
+  }
+  footer p {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--warm-grey);
+  }
+  .footer-motto {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--gold);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── DECORATIVE CORNER ─── */
+  .corner-ornament {
+    position: absolute;
+    width: 60px; height: 60px;
+    pointer-events: none;
+  }
+  .corner-ornament.tl { top: 2rem; left: 2rem; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .corner-ornament.tr { top: 2rem; right: 2rem; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+  .corner-ornament.bl { bottom: 2rem; left: 2rem; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .corner-ornament.br { bottom: 2rem; right: 2rem; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    #ventures { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .about-image-frame { max-width: 260px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SPR</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#ventures">Ventures</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="bg-lines">
+    <div class="bg-line"></div>
+    <div class="bg-line"></div>
+    <div class="bg-line"></div>
+    <div class="bg-line"></div>
+    <div class="bg-line"></div>
+  </div>
+  <div class="hero-glow"></div>
+
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament tr"></div>
+  <div class="corner-ornament bl"></div>
+  <div class="corner-ornament br"></div>
+
+  <p class="hero-ornament">✦ IIT Bombay · Mechanical Engineering ✦</p>
+  <h1 class="hero-name">Shanmuka <span>Priya</span><br>Rangu</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-tagline">"Everything happens for a reason"</p>
+  <p class="hero-sub">Co-Founder · Engineer · Creator · Explorer</p>
+  <div class="hero-cta">
+    <a href="#about" class="btn-gold">Discover More</a>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image-frame reveal">
+    <div class="about-avatar">
+      <div class="about-avatar-gold-ring"></div>
+    </div>
+  </div>
+  <div class="about-content">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">A <em>Visionary</em><br>in the Making</h2>
+    <p>A <strong>Mechanical Engineering student at IIT Bombay</strong> (Batch 2029), I am a co-founder of <strong>OQENS</strong>, a startup shaping the future of its domain. My journey spans from the heartland of Telangana to the halls of one of India's most prestigious institutions.</p>
+    <p>Beyond academics, I serve as an <strong>organiser in Techfest</strong> — Asia's largest science & technology festival — in the Sales & Marketing domain. I am a passionate creator, climber, and storyteller who believes every experience is woven into a larger design.</p>
+    <div class="about-facts">
+      <div class="fact-item">
+        <div class="fact-label">Institution</div>
+        <div class="fact-value">IIT Bombay</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-label">Department</div>
+        <div class="fact-value">Mechanical Eng.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-label">Graduation</div>
+        <div class="fact-value">2029</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-label">Venture</div>
+        <div class="fact-value">OQENS Co-Founder</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="padding: 6rem 4rem;">
+  <div class="reveal">
+    <p class="section-label">My Journey</p>
+    <h2 class="section-title">Academic <em>Lineage</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2025 — Present</div>
+      <div class="timeline-title">Indian Institute of Technology, Bombay</div>
+      <div class="timeline-sub">B.Tech · Mechanical Engineering · Batch of 2029</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2023 — 2025</div>
+      <div class="timeline-title">New Vision College</div>
+      <div class="timeline-sub">Classes XI & XII · Intermediate Education</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2015 — 2023</div>
+      <div class="timeline-title">New Era Spring High School</div>
+      <div class="timeline-sub">Classes IV through X · Khammam, Telangana</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2011 — 2015</div>
+      <div class="timeline-title">Nursery — Class III</div>
+      <div class="timeline-sub">Palvancha, Telangana · Where the story began</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label" style="justify-content:center">Expertise</p>
+    <h2 class="section-title" style="text-align:center">Tools of the <em>Trade</em></h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <span class="skill-icon">🐍</span>
+      <span class="skill-name">Python</span>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">⚙️</span>
+      <span class="skill-name">C++</span>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">🌐</span>
+      <span class="skill-name">HTML</span>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">🎨</span>
+      <span class="skill-name">CSS</span>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">🖌️</span>
+      <span class="skill-name">Canva</span>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">🎬</span>
+      <span class="skill-name">CapCut</span>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">✂️</span>
+      <span class="skill-name">VN Editor</span>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">📊</span>
+      <span class="skill-name">Marketing</span>
+    </div>
+  </div>
+</section>
+
+<!-- VENTURES & ACHIEVEMENTS -->
+<section id="ventures">
+  <div style="grid-column: 1/-1;" class="reveal">
+    <p class="section-label">Ventures & Achievements</p>
+    <h2 class="section-title">Chapters of <em>Distinction</em></h2>
+  </div>
+
+  <div class="venture-card reveal">
+    <div class="venture-number">01</div>
+    <div class="venture-title">OQENS — Co-Founder</div>
+    <div class="venture-desc">As a co-founder of OQENS, I channel my engineering mindset and entrepreneurial spirit into building solutions that matter. A testament to turning vision into venture at a young age.</div>
+    <div class="venture-tag">Startup · Co-Founder</div>
+  </div>
+
+  <div class="venture-card reveal">
+    <div class="venture-number">02</div>
+    <div class="venture-title">Techfest IIT Bombay</div>
+    <div class="venture-desc">Organiser at Asia's largest science & technology festival in the Sales & Marketing domain — orchestrating connections, driving outreach, and shaping the pulse of one of India's biggest events.</div>
+    <div class="venture-tag">Organiser · Sales & Marketing</div>
+  </div>
+
+  <div class="venture-card reveal">
+    <div class="venture-number">03</div>
+    <div class="venture-title">Kalsubai Peak — Maharashtra</div>
+    <div class="venture-desc">Conquered Kalsubai, the highest peak in Maharashtra at 1,646 metres. A physical and spiritual feat — a reminder that the summit is always earned by those who persist through the ascent.</div>
+    <div class="venture-tag">Adventure · Trekking</div>
+  </div>
+
+  <div class="venture-card reveal">
+    <div class="venture-number">04</div>
+    <div class="venture-title">First Portfolio Website</div>
+    <div class="venture-desc">Built her very first personal portfolio — a digital testament to a journey that began in Palvancha and now reaches the corridors of IIT Bombay and beyond. Every line of code, a step forward.</div>
+    <div class="venture-tag">Web · Personal Brand</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament tr"></div>
+
+  <p class="section-label reveal" style="justify-content:center">Get in Touch</p>
+  <h2 class="section-title reveal" style="text-align:center">Let's <em>Connect</em></h2>
+  <p class="contact-tagline reveal">"Great things are built through great conversations."</p>
+
+  <div class="social-links reveal">
+    <a href="https://github.com/shanmuka-trader/portfolio-website" target="_blank" class="social-link">
+      <span class="social-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.31.468-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+      </span>
+      <span class="social-label">GitHub</span>
+    </a>
+
+    <a href="https://www.linkedin.com/in/shanmukapriya-rangu-61a859380" target="_blank" class="social-link">
+      <span class="social-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </span>
+      <span class="social-label">LinkedIn</span>
+    </a>
+
+    <a href="https://www.instagram.com/priyashanmuka_/" target="_blank" class="social-link">
+      <span class="social-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </span>
+      <span class="social-label">Instagram</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Shanmuka Priya Rangu · All Rights Reserved</p>
+  <span class="footer-motto">Everything happens for a reason</span>
+  <p>IIT Bombay · Batch 2029</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('a, button, .skill-card, .venture-card, .social-link').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal, .timeline-item');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(26,46,26,0.97)';
+      nav.style.backdropFilter = 'blur(10px)';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(26,46,26,0.95), transparent)';
+    }
+  });
+
+  // Stagger timeline items
+  document.querySelectorAll('.timeline-item').forEach((item, i) => {
+    item.style.transitionDelay = `${i * 0.15}s`;
+  });
+</script>
+</body>
+</html>
